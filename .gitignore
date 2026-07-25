@@ -34,3 +34,6 @@ log_*
 
 # Parallel decomposition output
 **/processor[0-9]*/
+
+# Thesis writeup lives in its own separate git repo
+/thesis/
