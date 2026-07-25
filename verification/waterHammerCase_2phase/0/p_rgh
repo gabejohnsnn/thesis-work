@@ -1,0 +1,44 @@
+/* OpenFOAM dictionary */
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      p_rgh;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [1 -1 -2 0 0 0 0];
+
+internalField   uniform 2000;   // 20 mbar, the specified evacuated test pressure
+
+boundaryField
+{
+    inlet
+    {
+        // float here so the coded U valve BC sees the true local response
+        type            zeroGradient;
+    }
+
+    deadEnd
+    {
+        type            fixedFluxPressure;
+    }
+
+    wall
+    {
+        type            fixedFluxPressure;
+    }
+
+    axis
+    {
+        type            empty;
+    }
+
+    "wedge.*"
+    {
+        type            wedge;
+    }
+}
+
+// ************************************************************************* //

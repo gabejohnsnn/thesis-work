@@ -1,0 +1,23 @@
+/* OpenFOAM dictionary */
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      turbulenceProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+// Confirmed by FATAL ERROR: this v2412 build wants the legacy
+// "constant/turbulenceProperties" name, not "constant/momentumTransport".
+//
+// Laminar despite Re ~ 3x10^5 at peak velocity: the first pressure peak is
+// an inertial/compression event on a millisecond timescale, not a
+// boundary-layer-development-dominated one. Turbulence closure is a
+// refinement to add later if wall shear turns out to matter for the
+// specific quantity you're reporting (it likely does for later-time
+// ringing/decay, less so for the first peak this case targets).
+
+simulationType  laminar;
+
+// ************************************************************************* //

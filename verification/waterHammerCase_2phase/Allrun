@@ -1,0 +1,19 @@
+#!/bin/bash
+cd "${0%/*}" || exit 1
+
+rm -rf 0
+cp -r 0.orig 0
+
+echo "== blockMesh =="
+blockMesh > log.blockMesh 2>&1 || { echo "blockMesh failed, see log.blockMesh"; exit 1; }
+
+echo "== checkMesh =="
+checkMesh > log.checkMesh 2>&1
+tail -n 20 log.checkMesh
+
+echo "== sonicLiquidFoam =="
+sonicLiquidFoam > log.run 2>&1 &
+FOAM_PID=$!
+echo "running as PID $FOAM_PID, tailing log.run (Ctrl-C to stop watching, run keeps going)"
+sleep 1
+tail -f log.run --pid=$FOAM_PID

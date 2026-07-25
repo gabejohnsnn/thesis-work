@@ -1,0 +1,53 @@
+/* OpenFOAM dictionary */
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSchemes;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+ddtSchemes
+{
+    default         Euler;
+}
+
+gradSchemes
+{
+    default         Gauss linear;
+}
+
+divSchemes
+{
+    default                         none;
+    div(rhoPhi,U)                   Gauss limitedLinearV 1;
+    div(phi,alpha)                  Gauss vanLeer;
+    div(phirb,alpha)                Gauss linear;
+    div(phi,p)                      Gauss limitedLinear 1;
+    div(phi,thermo:rho.water)       Gauss limitedLinear 1;
+    div(phi,thermo:rho.gas)         Gauss limitedLinear 1;
+    div(phi,e.water)                Gauss limitedLinear 1;
+    div(rhoPhi,K)                   Gauss limitedLinear 1;
+    div(rhoPhi,T)                   Gauss limitedLinear 1;
+    div(phi,e.gas)                  Gauss limitedLinear 1;
+    div(phi,K)                      Gauss limitedLinear 1;
+    div(((rho*nuEff)*dev2(T(grad(U))))) Gauss linear;
+}
+
+laplacianSchemes
+{
+    default         Gauss linear corrected;
+}
+
+interpolationSchemes
+{
+    default         linear;
+}
+
+snGradSchemes
+{
+    default         corrected;
+}
+
+// ************************************************************************* //

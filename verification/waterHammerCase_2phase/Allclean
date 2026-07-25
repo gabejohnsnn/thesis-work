@@ -1,0 +1,10 @@
+#!/bin/bash
+cd "${0%/*}" || exit 1
+
+rm -rf 0
+rm -rf processor*
+rm -rf postProcessing
+rm -rf constant/polyMesh
+rm -f log.* *.obj
+find . -maxdepth 1 -regex './[0-9]+\.?[0-9]*' -exec rm -rf {} \;
+echo "cleaned"

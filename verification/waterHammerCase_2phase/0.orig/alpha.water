@@ -1,0 +1,46 @@
+/* OpenFOAM dictionary */
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      alpha.water;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 0 0 0 0 0];
+
+internalField   uniform 0;   // pipe starts entirely GN2-filled
+
+boundaryField
+{
+    inlet
+    {
+        // valve admits pure liquid whenever the coded U BC gives V>0;
+        // when V=0 (valve still closed) this is a no-flux wall anyway
+        type            fixedValue;
+        value           uniform 1;
+    }
+
+    deadEnd
+    {
+        type            zeroGradient;
+    }
+
+    wall
+    {
+        type            zeroGradient;
+    }
+
+    axis
+    {
+        type            empty;
+    }
+
+    "wedge.*"
+    {
+        type            wedge;
+    }
+}
+
+// ************************************************************************* //

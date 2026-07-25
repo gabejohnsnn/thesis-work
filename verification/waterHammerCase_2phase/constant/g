@@ -1,0 +1,31 @@
+/* OpenFOAM dictionary */
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       uniformDimensionedVectorField;
+    object      g;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+// Only the AXIAL component of the 1-degree slope is representable here.
+// The transverse component (~9.81 m/s2, the part that would actually
+// stratify a near-horizontal two-phase line) cannot exist in an
+// axisymmetric geometry -- there is no "top" or "bottom" in a domain
+// that's rotationally symmetric about its own axis. This is a structural
+// limitation of the axisymmetric idealization, not a numerical setting.
+//
+// NOT CONFIRMED whether stock sonicLiquidFoam reads/uses this file at all
+// -- some liquid solvers omit gravity from the momentum equation entirely.
+// system/fvOptions applies the same force explicitly as a body-force
+// source, which works regardless of whether the solver natively supports g.
+// If both are active you will double-count the axial gravity term --
+// use ONE mechanism, not both. Recommend testing with fvOptions active and
+// this file zeroed, since fvOptions is solver-agnostic.
+
+dimensions      [0 1 -2 0 0 0 0];
+
+// SIGN CONVENTION: +x assumed downhill (tank/valve end higher than the
+// dead end). Flip the sign if your test stand is oriented the other way.
+value           (0.171198 0 0);   // g*sin(1 deg), see note above
+
+// ************************************************************************* //

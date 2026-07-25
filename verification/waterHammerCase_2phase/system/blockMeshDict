@@ -1,0 +1,102 @@
+/*
+  Axisymmetric wedge mesh: single thin wedge slice representing a straight
+  pipe. Replaces the original repo's pipe.unv/vane.unv CAD+overset mesh.
+
+  Convention: axis along x, cross-section wedge spans theta = +/- halfAngle
+  about the x-axis in the y-z plane. Vertices 0,1 (bottom, theta=-halfAngle)
+  and 4,5 (top, theta=+halfAngle) sit at r=0 and are geometrically coincident
+  with 0==4 and 1==5 -- this is the standard OpenFOAM wedge trick, no special
+  merging step required. Face (0 1 5 4) is the degenerate r=0 axis face,
+  patch type "empty".
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+
+// ---- baseline pipe / mesh parameters (edit to match your validated case) --
+L           2.0;       // test-section pipe length [m] (Bombardieri downstream test element)
+R           0.00828;   // pipe radius [m]  (ID = 16.56 mm, Bombardieri test-section)
+halfAngleDeg 2.5;       // wedge half-angle [deg] -- keep small, <=5 deg total
+
+nx          400;        // cells along pipe axis (resolve acoustic wave)
+nr          12;         // cells radially (graded to wall)
+rGrading    5;          // expansion ratio toward the wall
+
+halfAngle   #eval{ degToRad($halfAngleDeg) };
+ys          #eval{ -$R * sin($halfAngle) };
+zs          #eval{  $R * cos($halfAngle) };
+yn          #eval{  $R * sin($halfAngle) };
+zn          #eval{  $R * cos($halfAngle) };
+
+scale 1.0;
+
+vertices
+(
+    // NOTE: 0-3 use the (+halfAngle) coords and 4-7 use (-halfAngle) --
+    // this looks backwards vs the axis-name comments below, but it's what
+    // makes the block right-handed (0-1-2-3 normal pointing toward 4-7).
+    // Swapping ys/zs <-> yn/zn here (vs. the naive assignment) is the fix
+    // for blockMesh's "inward-pointing faces" error.
+    (0    0  0)     // 0  axis, x=0
+    ($L   0  0)     // 1  axis, x=L
+    ($L  $yn $zn)   // 2  wall, x=L
+    (0   $yn $zn)   // 3  wall, x=0
+    (0    0  0)     // 4  axis, x=0   (coincident with 0)
+    ($L   0  0)     // 5  axis, x=L   (coincident with 1)
+    ($L  $ys $zs)   // 6  wall, x=L
+    (0   $ys $zs)   // 7  wall, x=0
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) ($nx $nr 1)
+    simpleGrading (1 $rGrading 1)
+);
+
+edges
+(
+);
+
+boundary
+(
+    inlet
+    {
+        type    patch;
+        faces   ( (0 4 7 3) );
+    }
+    deadEnd
+    {
+        type    wall;
+        faces   ( (1 2 6 5) );
+    }
+    wall
+    {
+        type    wall;
+        faces   ( (3 7 6 2) );
+    }
+    axis
+    {
+        type    empty;
+        faces   ( (0 1 5 4) );
+    }
+    wedgeFront
+    {
+        type    wedge;
+        faces   ( (0 3 2 1) );
+    }
+    wedgeBack
+    {
+        type    wedge;
+        faces   ( (4 5 6 7) );
+    }
+);
+
+mergePatchPairs
+(
+);
+
+// ************************************************************************* //

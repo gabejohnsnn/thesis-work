@@ -37,3 +37,11 @@ log_*
 
 # Thesis writeup lives in its own separate git repo
 /thesis/
+
+# --- PINN training artifacts (regenerate by re-running training) ---
+**/__pycache__/
+*.pt
+*.pth
+*.ckpt
+wandb/
+**/checkpoints/

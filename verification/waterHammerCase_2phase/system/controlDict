@@ -1,0 +1,61 @@
+/* OpenFOAM dictionary */
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+application     compressibleInterFoam;
+
+startFrom       startTime;
+startTime       0;
+
+stopAt          endTime;
+endTime         0.2;     // generous -- travel + compression + reflection time
+                         // is genuinely uncertain here, watch the log and
+                         // adjust; if the liquid front reaches the dead end
+                         // and rings down well before this, no harm done
+
+deltaT          1e-7;    // seed value, adjustTimeStep takes over immediately
+
+writeControl    adjustableRunTime;
+writeInterval   0.001;
+
+purgeWrite      0;
+writeFormat     ascii;
+writePrecision  8;
+writeCompression off;
+timeFormat      general;
+timePrecision   8;
+
+runTimeModifiable true;
+
+adjustTimeStep  yes;
+maxCo           0.5;
+maxDeltaT       1e-7;
+maxAlphaCo      0.2;
+
+functions
+{
+    probes
+    {
+        type            probes;
+        libs            ("libsampling.so");
+        writeControl    adjustableRunTime;
+        writeInterval   1e-5;
+
+        fields          (p alpha.water U);
+
+        probeLocations
+        (
+            (0.005   0 0)   // just downstream of the valve (inlet)
+            (1.0     0 0)   // midpoint
+            (1.995   0 0)   // just upstream of the dead end
+        );
+    }
+}
+
+// ************************************************************************* //

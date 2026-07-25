@@ -1,0 +1,6 @@
+/* dynamicCode:
+ * SHA1 = 2df1e7466f6df383299e675c56fdff2e204a1bd4
+ */
+fixedValueFvPatchFieldTemplate.C
+
+LIB = $(PWD)/../platforms/$(WM_OPTIONS)/lib/libvalveOrifice_2df1e7466f6df383299e675c56fdff2e204a1bd4
