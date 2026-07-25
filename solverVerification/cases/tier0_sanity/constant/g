@@ -1,0 +1,5 @@
+FoamFile { version 2.0; format ascii; class uniformDimensionedVectorField; object g; }
+dimensions      [0 1 -2 0 0 0 0];
+// Gravity off for the 1D verification tube so p_rgh == p and the
+// correctness checks are not confounded by a hydrostatic gradient.
+value           (0 0 0);

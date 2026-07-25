@@ -1,0 +1,82 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+
+// CWHTF rigid-wall replication, extended domain.
+// The facility itself occupies the LAST 3.285 m (x = 15.0 to 18.285).
+// The first 15 m is a plain, uniform-resolution extension with no physical
+// counterpart in the real facility -- added solely to push the acoustic
+// round-trip period beyond the simulated window, so that reflected-wave
+// energy re-entering at tankEnd does not have time to compound within
+// t = 0 to 0.30 s. Same dx throughout: no grading, no new numerical risk.
+
+scale   1;
+
+vertices
+(
+    (0.000   0.000   0.000)
+    (18.285  0.000   0.000)
+    (18.285  0.207   0.000)
+    (0.000   0.207   0.000)
+    (0.000   0.000   0.010)
+    (18.285  0.000   0.010)
+    (18.285  0.207   0.010)
+    (0.000   0.207   0.010)
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) (3657 1 1) simpleGrading (1 1 1)
+);
+
+edges
+(
+);
+
+boundary
+(
+    tankEnd
+    {
+        type patch;
+        faces
+        (
+            (0 4 7 3)
+        );
+    }
+    lidFlange
+    {
+        type wall;
+        faces
+        (
+            (1 2 6 5)
+        );
+    }
+    pipeWalls
+    {
+        type empty;
+        faces
+        (
+            (3 7 6 2)
+            (0 1 5 4)
+        );
+    }
+    frontAndBack
+    {
+        type empty;
+        faces
+        (
+            (0 3 2 1)
+            (4 5 6 7)
+        );
+    }
+);
+
+mergePatchPairs
+(
+);
+
+// ************************************************************************* //

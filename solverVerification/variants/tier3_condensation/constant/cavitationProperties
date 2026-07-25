@@ -1,0 +1,14 @@
+FoamFile { version 2.0; format ascii; class dictionary; object cavitationProperties; }
+model           Kunz;
+liquidPhase     water;
+vaporPhase      vapor;
+pSat            pSat [1 -1 -2 0 0 0 0] 2890;
+KunzCoeffs
+{
+    Cv                  0;      // vaporization OFF
+    Cc                  100;    // condensation ON -> isolate mDot_c
+    UInf                UInf [0 1 -1 0 0 0 0] 10;
+    tInf                tInf [0 0 1 0 0 0 0] 1e-3;
+    interfaceWeighting  false;
+    pressureGating      false;
+}

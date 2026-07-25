@@ -1,0 +1,5 @@
+rung,ratio,last_time_s,minT_K,negT_time_s,status
+tier4_rung_03259,3259,1.00e-03,293,-,COMPLETED
+tier4_rung_06849,6849,1.00e-03,293,-,COMPLETED
+tier4_rung_17100,17100,1.00e-03,293,-,COMPLETED
+tier4_rung_47300,47300,1.00e-03,293,-,COMPLETED

@@ -1,0 +1,38 @@
+====================================================================
+  compressibleMultiphaseInterFoamCavitation -- verification summary
+====================================================================
+
+OVERVIEW
+--------------------------------------------------------------------
+case                   status         last t     minT   maxCo  bound
+tier0_sanity           COMPLETED    5.00e-04      293    0.00      0
+tier1_zeroTransfer     COMPLETED    8.00e-04      293    0.00      0
+tier2_vaporization     COMPLETED    1.00e-03      293    0.00      0
+tier3_condensation     COMPLETED    1.00e-03      293    0.00      0
+tier4_rung_03259       COMPLETED    1.00e-03      293    0.00      0
+tier4_rung_06849       COMPLETED    1.00e-03      293    0.00      0
+tier4_rung_17100       COMPLETED    1.00e-03      293    0.00      0
+tier4_rung_47300       COMPLETED    1.00e-03      293    0.00      0
+
+TIER 0 (build/run sanity) -- expect COMPLETED, T~293, small Co, no bounding
+  tier0_sanity: COMPLETED  T in [293.0,293.0]  phase-bounded=True  LOOKS CLEAN
+
+TIER 1 (zero-transfer wave) -- expect arrivals ~1.70/3.39/5.09e-4 s, c~1473
+  tier1_zeroTransfer: COMPLETED
+    x=0.25 m  arrival=1.707e-04 s  c= 1464.5 m/s  (expected 1.697e-04 s, -0.6%)
+    x=0.50 m  arrival=3.406e-04 s  c= 1467.9 m/s  (expected 3.394e-04 s, -0.3%)
+    x=0.75 m  arrival=5.104e-04 s  c= 1469.4 m/s  (expected 5.092e-04 s, -0.2%)
+    max alpha.vapor at midpoint = 0.00e+00 (should be ~0, transfer off)
+
+TIER2 (vaporization (Cv on)) -- midpoint alpha.vapor should grow
+  tier2_vaporization: COMPLETED  alpha.vapor@mid 0.000->0.000 [min 0.000, max 0.000]  flat
+
+TIER3 (condensation (Cc on)) -- midpoint alpha.vapor should shrink
+  tier3_condensation: COMPLETED  alpha.vapor@mid 1.000->1.000 [min 1.000, max 1.000]  flat
+
+TIER 4 (density-ratio ladder) -- expect earlier divergence as ratio rises
+  rung            ratio     last t     minT      negT@     status
+  tier4_rung_03259     3259   1.00e-03      293          -  COMPLETED
+  tier4_rung_06849     6849   1.00e-03      293          -  COMPLETED
+  tier4_rung_17100    17100   1.00e-03      293          -  COMPLETED
+  tier4_rung_47300    47300   1.00e-03      293          -  COMPLETED

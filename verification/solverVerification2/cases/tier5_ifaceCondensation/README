@@ -1,0 +1,4 @@
+TIER 5 -- interface-seeded condensation. 50/50 water/vapor band at p=1e5 (>pSat),
+so every band cell is an interface cell. If the sharp-pocket Tier 3 stayed flat
+but this one drives alpha.vapor DOWN, the condensation term is interface-gated
+(a redistribution closure, not nucleation).

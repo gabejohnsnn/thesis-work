@@ -1,0 +1,31 @@
+FoamFile { version 2.0; format ascii; class dictionary; object setFieldsDict; }
+defaultFieldValues
+(
+    volScalarFieldValue alpha.water 1
+    volScalarFieldValue alpha.vapor 0
+    volScalarFieldValue alpha.air   0
+    volScalarFieldValue p_rgh       1e5
+    volScalarFieldValue p           1e5
+    volScalarFieldValue T           293
+);
+regions
+(
+    // (1) Whole cavity band near pSat -> vapor sits at the true ~47,000:1 ratio.
+    boxToCell
+    {
+        box (0.40 -1 -1) (0.60 1 1);
+        fieldValues ( volScalarFieldValue p_rgh 2855  volScalarFieldValue p 2855 );
+    }
+    // (2) Diffuse alpha_v ramp across the band -> many persistent interface cells
+    //     (0<alpha_v<1) so the redistribution closure can actually act.
+    boxToCell { box (0.40 -1 -1) (0.44 1 1);
+        fieldValues ( volScalarFieldValue alpha.water 0.8  volScalarFieldValue alpha.vapor 0.2 ); }
+    boxToCell { box (0.44 -1 -1) (0.48 1 1);
+        fieldValues ( volScalarFieldValue alpha.water 0.5  volScalarFieldValue alpha.vapor 0.5 ); }
+    boxToCell { box (0.48 -1 -1) (0.52 1 1);
+        fieldValues ( volScalarFieldValue alpha.water 0.1  volScalarFieldValue alpha.vapor 0.9 ); }
+    boxToCell { box (0.52 -1 -1) (0.56 1 1);
+        fieldValues ( volScalarFieldValue alpha.water 0.5  volScalarFieldValue alpha.vapor 0.5 ); }
+    boxToCell { box (0.56 -1 -1) (0.60 1 1);
+        fieldValues ( volScalarFieldValue alpha.water 0.8  volScalarFieldValue alpha.vapor 0.2 ); }
+);

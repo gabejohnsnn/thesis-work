@@ -1,0 +1,5 @@
+#!/bin/bash
+cd "${0%/*}" || exit
+blockMesh > log.blockMesh 2>&1
+compressibleMultiphaseInterFoamCavitation > log.solver 2>&1
+echo "Done. Check log.solver and run plot_results.py for verification."

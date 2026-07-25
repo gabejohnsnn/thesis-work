@@ -1,0 +1,36 @@
+# --- OS / editor junk ---
+.DS_Store
+**/.DS_Store
+.bash_history
+**/.bash_history
+*.swp
+
+# --- Build artifacts (regenerate via Allwmake) ---
+platforms/
+**/lnInclude/
+**/Make/linux*/
+*.o
+*.dep
+*.so
+
+# --- OpenFOAM run logs ---
+*.log
+log.*
+log_*
+**/log_*.run
+
+# --- OpenFOAM post-processing output (regenerate by re-running cases) ---
+**/postProcessing/
+
+# --- OpenFOAM time-step result directories ---
+# Ignore any numeric-named directory (a solved time step) at any depth,
+# but keep the case-setup directories: 0 (initial conditions), 0.orig,
+# system, and constant.
+**/[0-9]*/
+!**/0/
+!**/0.orig/
+!**/system/
+!**/constant/
+
+# Parallel decomposition output
+**/processor[0-9]*/

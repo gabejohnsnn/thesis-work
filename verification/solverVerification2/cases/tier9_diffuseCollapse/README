@@ -1,0 +1,13 @@
+TIER 9 -- diffuse cavity collapse at true density ratio (the decisive ladder test).
+A diffuse alpha_v ramp (0.2/0.5/0.9/0.5/0.2) fills the middle band at p=2855 Pa
+(~pSat), so vapor sits at ~47,000:1 AND every band cell is an interface cell the
+corrected Kunz closure can act on. The surrounding 1e5 Pa liquid collapses it.
+This finally drives the sign-corrected model into the regime the sharp-pocket
+Tier 4 ladder never reached (it stayed frozen).
+
+READ:
+  - completes cleanly, alpha.vapor falls smoothly  -> high-ratio divergence was
+    the sign bug; the density-ratio "wall" does not survive the fix.
+  - diverges (last_time < 2e-3, negative T, unbounded alpha, FPE handler/stack)
+    -> a genuine density-ratio limitation exists independent of the sign bug,
+    now demonstrated with an ENGAGED, correctly-signed closure.

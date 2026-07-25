@@ -1,0 +1,4 @@
+TIER 6 -- interface-seeded vaporization. 50/50 water/vapor band at p=1000 (<pSat).
+Interface present AND sub-saturation driving force present. If Tier 2 (pure liquid,
+no seed) stayed flat but this drives alpha.vapor UP, vaporization needs coexisting
+vapor -- it grows an existing interface rather than nucleating from pure liquid.

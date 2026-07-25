@@ -1,0 +1,76 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      thermophysicalProperties.water;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+thermoType
+{
+    type            heRhoThermo;
+    mixture         pureMixture;
+    transport       const;
+    thermo          hConst;
+    equationOfState perfectFluid;
+    specie          specie;
+    energy          sensibleInternalEnergy;
+}
+
+mixture
+{
+    specie
+    {
+        molWeight       18.0;
+    }
+
+    // perfectFluid EOS:  rho(p,T) = rho0 + p/(R*T)
+    //
+    // This is functionally identical to a 'linear' EOS with constant psi,
+    // since at fixed T we have psi = 1/(R*T) = const.
+    //
+    // To target an acoustic wave speed 'a':
+    //   psi = 1/a^2  ==>  R = 1/(psi*T) = a^2 / T
+    //
+    // Pure water at 23.67 C (T = 297 K), a = 1483 m/s:
+    //   psi = 4.547e-7
+    //   R   = 1483^2 / 297 = 7403 J/(kg K)
+    //
+    // Korteweg-corrected for D = 0.108, e = 0.004, steel:
+    //   a_eff = 1309 m/s
+    //   psi   = 5.836e-7
+    //   R     = 1309^2 / 297 = 5769 J/(kg K)
+    //
+    // rho0 fixes the offset so rho(p_ref, T) = 998 kg/m^3:
+    //   rho0 = 998 - p_ref/(R*T) = 998 - 1e5/(7403*297) = 997.9545
+    //
+    // R here is a tuning parameter for ws, NOT the physical R of water.
+
+    equationOfState
+    {
+        R               5769;       // J/(kg K)   <-- wave-speed knob
+        rho0            997.9416;   // kg/m^3
+    }
+
+    thermodynamics
+    {
+        Cp              4186;       // J/(kg K)
+        Hf              0;
+    }
+
+    transport
+    {
+        mu              1.0e-3;     // Pa s
+        Pr              7.0;
+    }
+}
+
+// ************************************************************************* //

@@ -1,0 +1,14 @@
+TIER 4 — Density-ratio ladder (characterization).
+NOT a pass/fail correctness test. This deliberately walks rho_l/rho_v up through
+the documented stability boundary using a vapor collapse setup (same geometry as
+Tier 3). Expect the higher-ratio rungs to diverge into the negative-temperature
+abort, with time-to-divergence shortening sharply once you cross ~47,300:1. This
+reproduces the instability characterization as a standalone, self-contained
+artifact for the diagnostic chapter — two knobs only (rho0 and the reported
+ratio), so the failure is clearly attributable to density ratio and nothing else.
+
+Rungs (rho_l fixed at 1000; ratio = 1000 / rho0_vapor):
+    rung_03259   rho0=0.30690   ratio ~3,259:1    (below boundary)
+    rung_06849   rho0=0.14601   ratio ~6,849:1    (near lower onset)
+    rung_17100   rho0=0.05848   ratio ~17,100:1   (degraded regime)
+    rung_47300   rho0=0.02114   ratio ~47,300:1   (real water/vapor; expect abort)

@@ -1,0 +1,12 @@
+TIER 1 — Zero-transfer consistency.
+Cv=Cc=0 so the closure contributes nothing; the solver must reduce to plain
+compressible multiphase VOF. A +0.2 bar step at the inlet launches an acoustic
+wave down the liquid column.
+
+With the validated water EOS (perfectFluid R=7403, T=293), the isothermal sound
+speed is c = sqrt(R*T) ~= 1473 m/s. Expected wave-front arrival at the probes:
+    x=0.25 m  ->  t ~= 1.70e-4 s
+    x=0.50 m  ->  t ~= 3.39e-4 s
+    x=0.75 m  ->  t ~= 5.09e-4 s
+PASS = probe pressure rises at those times (endTime 8e-4 covers all three). If it
+drifts, the base solver -- not the cavitation code -- is off.

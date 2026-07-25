@@ -1,0 +1,5 @@
+TIER 0 — Build & construction sanity.
+Fully liquid, both ends at 1e5 Pa, cavitation model constructed and ON but
+nothing drives flow. PASS = solver constructs all fields + the Kunz model,
+takes timesteps, and the fields stay flat. This isolates "does it build and
+run with my dict schema" from any physics question.

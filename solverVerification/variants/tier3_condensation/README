@@ -1,0 +1,4 @@
+TIER 3 — Condensation branch only.
+Cv=0, Cc=100. A vapor pocket (alpha.vapor=1) sits at ambient p=1e5 > pSat,
+surrounded by liquid, safe density ratio (~1000:1). PASS = the pocket shrinks as
+mDot_c converts vapor to liquid. Isolates the other arm of the closure.

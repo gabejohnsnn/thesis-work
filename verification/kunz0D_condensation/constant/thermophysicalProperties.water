@@ -1,0 +1,22 @@
+FoamFile { version 2.0; format ascii; class dictionary; object thermophysicalProperties.water; }
+thermoType
+{
+    type            heRhoThermo;
+    mixture         pureMixture;
+    transport       const;
+    thermo          hConst;
+    equationOfState perfectFluid;
+    specie          specie;
+    energy          sensibleInternalEnergy;
+}
+mixture
+{
+    specie      { molWeight 18.0; }
+    equationOfState
+    {
+        R       7403;
+        rho0    998;
+    }
+    thermodynamics { Cp 4180; Hf 0; }
+    transport      { mu 1e-3; Pr 7.0; }
+}

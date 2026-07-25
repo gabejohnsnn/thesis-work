@@ -1,0 +1,73 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+application     compressibleMultiphaseInterFoam;
+
+startFrom       startTime;
+startTime       0;
+
+stopAt          endTime;
+endTime         0.012;    // ~1.8x acoustic transit time at 1483 m/s
+
+deltaT          1.5e-6;   // Acoustic CFL ~ 0.22 with dx = 0.01, a = 1483
+
+writeControl    adjustable;
+writeInterval   1e-4;
+
+purgeWrite      0;
+
+writeFormat     ascii;
+writePrecision  8;
+writeCompression off;
+
+timeFormat      general;
+timePrecision   6;
+
+runTimeModifiable yes;
+
+adjustTimeStep  no;       // Keep dt fixed for clean wave tracking
+maxCo           0.5;
+maxAlphaCo      0.5;
+maxDeltaT       1e-5;
+
+functions
+{
+    probes
+    {
+        type            probes;
+        libs            (sampling);
+        writeControl    timeStep;
+        writeInterval   1;
+        fields          (p U);
+        probeLocations
+        (
+            (5.0 0.054 0.005)    // mid-pipe
+            (9.0 0.054 0.005)    // near closed end
+            (0.1 0.054 0.005)    // near inlet, sanity check
+        );
+    }
+
+    fieldMinMax
+    {
+        type            fieldMinMax;
+        libs            (fieldFunctionObjects);
+        writeControl    timeStep;
+        writeInterval   50;
+        fields          (p);
+    }
+}
+
+// ************************************************************************* //

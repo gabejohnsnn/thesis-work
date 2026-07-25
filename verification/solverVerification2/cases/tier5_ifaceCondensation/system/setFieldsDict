@@ -1,0 +1,24 @@
+FoamFile { version 2.0; format ascii; class dictionary; object setFieldsDict; }
+defaultFieldValues
+(
+    volScalarFieldValue alpha.water 1
+    volScalarFieldValue alpha.vapor 0
+    volScalarFieldValue alpha.air   0
+    volScalarFieldValue p_rgh       1e5
+    volScalarFieldValue p           1e5
+    volScalarFieldValue T           293
+);
+regions
+(
+    // 50/50 water/vapor band: EVERY cell here is an interface cell (0<alpha<1),
+    // and p=1e5 > pSat=2890. If condensation is interface-gated, alpha.vapor drops.
+    boxToCell
+    {
+        box (0.40 -1 -1) (0.60 1 1);
+        fieldValues
+        (
+            volScalarFieldValue alpha.water 0.5
+            volScalarFieldValue alpha.vapor 0.5
+        );
+    }
+);

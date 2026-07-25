@@ -1,0 +1,81 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+
+// CWHTF rigid-wall replication (Fuchs & Koch 2024, experiment 150601)
+// 1D-equivalent slab: full facility pipe length, real diameter, thin in z.
+// No U-bend: axial reduction only. Gravity neglected (see thesis methods note).
+//
+// tankEnd  (x=0):    open to pressure tank, p0 = 1 bar, water
+// lidFlange (x=L):   closed, rigid wall
+// last 0.15 m before lidFlange: initial vapor pocket at pSat
+
+scale   1;
+
+vertices
+(
+    (0.000  0.000   0.000)
+    (3.285  0.000   0.000)
+    (3.285  0.207   0.000)
+    (0.000  0.207   0.000)
+    (0.000  0.000   0.010)
+    (3.285  0.000   0.010)
+    (3.285  0.207   0.010)
+    (0.000  0.207   0.010)
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) (657 1 1) simpleGrading (1 1 1)
+);
+
+edges
+(
+);
+
+boundary
+(
+    tankEnd
+    {
+        type patch;
+        faces
+        (
+            (0 4 7 3)
+        );
+    }
+    lidFlange
+    {
+        type wall;
+        faces
+        (
+            (1 2 6 5)
+        );
+    }
+    pipeWalls
+    {
+        type empty;
+        faces
+        (
+            (3 7 6 2)
+            (0 1 5 4)
+        );
+    }
+    frontAndBack
+    {
+        type empty;
+        faces
+        (
+            (0 3 2 1)
+            (4 5 6 7)
+        );
+    }
+);
+
+mergePatchPairs
+(
+);
+

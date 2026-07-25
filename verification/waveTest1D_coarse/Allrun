@@ -1,0 +1,31 @@
+#!/bin/bash
+# Run script for 1D wave propagation test
+# Phase 1 verification: measure liquid acoustic wave speed
+
+set -e
+
+# Mesh
+blockMesh
+
+# Check mesh
+checkMesh
+
+# Run
+compressibleMultiphaseInterFoam 2>&1 | tee log.run
+
+# Post-process: extract probe data
+echo ""
+echo "=========================================="
+echo "Probe pressure data written to:"
+echo "  postProcessing/probes/0/p"
+echo ""
+echo "Expected wave arrival times (no FSI, a = 1483 m/s):"
+echo "  Probe 1 (x = 5.0 m):   t = 3.37 ms"
+echo "  Probe 2 (x = 9.0 m):   t = 6.07 ms"
+echo "  Transit 5m -> 9m:       Dt = 2.70 ms"
+echo ""
+echo "Expected with FSI (a_eff = 1309 m/s):"
+echo "  Probe 1 (x = 5.0 m):   t = 3.82 ms"
+echo "  Probe 2 (x = 9.0 m):   t = 6.87 ms"
+echo "  Transit 5m -> 9m:       Dt = 3.06 ms"
+echo "=========================================="

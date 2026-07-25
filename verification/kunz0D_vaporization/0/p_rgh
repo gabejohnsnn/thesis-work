@@ -1,0 +1,12 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object p_rgh; }
+dimensions [1 -1 -2 0 0];
+internalField uniform 1445;
+boundaryField
+{
+    xLeft   { type fixedValue; value uniform 1445; }
+    xRight  { type fixedValue; value uniform 1445; }
+    yBottom { type fixedValue; value uniform 1445; }
+    yTop    { type fixedValue; value uniform 1445; }
+    zFront  { type empty; }
+    zBack   { type empty; }
+}

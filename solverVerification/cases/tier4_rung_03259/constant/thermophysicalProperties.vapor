@@ -1,0 +1,21 @@
+FoamFile { version 2.0; format ascii; class dictionary; object thermophysicalProperties.vapor; }
+// perfectFluid vapor. rho0 sets the liquid/vapor density ratio.
+// Base value rho0=1.0 => ratio ~1000:1 (safe, stable regime).
+// Tier 4 overrides this to walk the ratio toward the instability boundary.
+thermoType
+{
+    type            heRhoThermo;
+    mixture         pureMixture;
+    transport       const;
+    thermo          hConst;
+    equationOfState perfectFluid;
+    specie          specie;
+    energy          sensibleInternalEnergy;
+}
+mixture
+{
+    specie          { molWeight 18.0; }
+    equationOfState { R 8.3145e5; rho0 0.30690; }  // rho0 = vapor reference density
+    thermodynamics  { Cp 2030; Hf 0; }
+    transport       { mu 1.2e-5; Pr 1.0; }
+}

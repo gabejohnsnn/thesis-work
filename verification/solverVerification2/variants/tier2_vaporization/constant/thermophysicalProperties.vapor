@@ -1,0 +1,22 @@
+FoamFile { version 2.0; format ascii; class dictionary; object thermophysicalProperties.vapor; }
+// NUMERICAL STAND-IN for Tier 2 only. Fixed-density vapor (rho ~1 kg/m^3) gives a
+// safe ~1000:1 ratio so the vaporization branch's sign/coupling can be verified
+// away from the density-ratio instability. This is NOT the validated perfectGas
+// vapor -- do not use it for any physical result.
+thermoType
+{
+    type            heRhoThermo;
+    mixture         pureMixture;
+    transport       const;
+    thermo          hConst;
+    equationOfState perfectFluid;
+    specie          specie;
+    energy          sensibleInternalEnergy;
+}
+mixture
+{
+    specie          { molWeight 18.0; }
+    equationOfState { R 8.3145e5; rho0 1.0; }   // rho ~ 1 kg/m^3 -> ratio ~1000:1
+    thermodynamics  { Cp 2000; Hf 0; }
+    transport       { mu 1e-5; Pr 1.0; }
+}

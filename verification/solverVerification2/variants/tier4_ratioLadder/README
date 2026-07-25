@@ -1,0 +1,13 @@
+TIER 4 — Density-ratio ladder (characterization, not pass/fail).
+Uses the VALIDATED perfectGas vapor unchanged. Ratio is set by the cavity
+initialization pressure, since rho_v = p M / (R_u T) for perfectGas:
+    rho_l/rho_v ~= 1.35e8 / p_pocket
+Lower cavity pressure -> higher ratio -> earlier divergence. The top rung sits at
+the real saturation condition (~pSat), i.e. your actual cavitation regime.
+Expect time-to-divergence to collapse once the ratio crosses ~47,300:1.
+
+    rung          pocket p     initial ratio
+    rung_03259    41444 Pa     ~3,259:1     (below threshold)
+    rung_06849    19720 Pa     ~6,849:1     (near lower onset)
+    rung_17100     7899 Pa     ~17,100:1    (degraded regime)
+    rung_47300     2855 Pa     ~46,800:1    (~pSat; expect negative-T abort)

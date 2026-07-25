@@ -1,0 +1,26 @@
+FoamFile { version 2.0; format ascii; class dictionary; object controlDict; }
+application     compressibleMultiphaseInterFoamCavitation;
+startFrom       startTime;   startTime 0;
+stopAt          endTime;     endTime   0.008;
+deltaT          1e-7;
+writeControl    adjustableRunTime;  writeInterval 5e-4;
+purgeWrite      0;  writeFormat ascii;  writePrecision 8;  writeCompression off;
+timeFormat general;  timePrecision 8;  runTimeModifiable yes;
+adjustTimeStep  no;  maxCo 0.2;  maxAlphaCo 0.2;  maxDeltaT 1e-5;
+functions
+{
+    probes
+    {
+        type probes; libs (sampling);
+        writeControl timeStep; writeInterval 1;
+        fields (p p_rgh alpha.vapor T);
+        probeLocations
+        (
+            (3.2825 0.025 0.025)   // at the closed termination (PT location)
+            (3.135  0.025 0.025)   // initial pocket/liquid interface
+            (1.6425 0.025 0.025)   // mid-pipe
+        );
+    }
+    minMaxT { type fieldMinMax; libs (fieldFunctionObjects);
+        writeControl timeStep; writeInterval 1; fields (T p alpha.vapor); }
+}

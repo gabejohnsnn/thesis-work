@@ -1,0 +1,12 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object rho.vapor; }
+dimensions [1 -3 0 0 0];
+internalField uniform 0.021;
+boundaryField
+{
+    xLeft   { type zeroGradient; }
+    xRight  { type zeroGradient; }
+    yBottom { type zeroGradient; }
+    yTop    { type zeroGradient; }
+    zFront  { type empty; }
+    zBack   { type empty; }
+}

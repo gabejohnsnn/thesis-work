@@ -1,0 +1,92 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// 2D planar slab, 1 cell thick in y and z.
+// 10 m long in x, 0.108 m wide in y (matches CWHTF D), 0.01 m in z.
+// 1000 cells axial, 1 cell in y, 1 cell in z.
+//
+// Front/back (z faces) and top/bottom (y faces) are all 'empty' patches.
+// This makes the case truly 1D in x and avoids all wedge geometry headaches.
+//
+// For Phase 1 (axial wave propagation only), this gives identical physics
+// to a wedge. Switch to wedge later only if we need radial variation.
+
+scale   1;
+
+vertices
+(
+    (0    0       0     )   // 0
+    (10   0       0     )   // 1
+    (10   0.108   0     )   // 2
+    (0    0.108   0     )   // 3
+    (0    0       0.01  )   // 4
+    (10   0       0.01  )   // 5
+    (10   0.108   0.01  )   // 6
+    (0    0.108   0.01  )   // 7
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) (4000 1 1) simpleGrading (1 1 1)
+);
+
+edges
+(
+);
+
+boundary
+(
+    inlet
+    {
+        type patch;
+        faces
+        (
+            (0 4 7 3)
+        );
+    }
+    outlet
+    {
+        type wall;
+        faces
+        (
+            (1 2 6 5)
+        );
+    }
+    pipeWall
+    {
+        type empty;
+        faces
+        (
+            (3 7 6 2)    // top   (+y)
+            (0 1 5 4)    // bottom(-y)
+        );
+    }
+    frontAndBack
+    {
+        type empty;
+        faces
+        (
+            (0 3 2 1)    // back  (-z)
+            (4 5 6 7)    // front (+z)
+        );
+    }
+);
+
+mergePatchPairs
+(
+);
+
+// ************************************************************************* //

@@ -1,0 +1,22 @@
+FoamFile { version 2.0; format ascii; class dictionary; object fvSchemes; }
+
+ddtSchemes      { default Euler; }
+gradSchemes     { default Gauss linear; }
+
+divSchemes
+{
+    // Permissive default: every scalar/vector transport the solver builds
+    // (div(phi,alpha.water/vapor/air), div(phi,thermo:rho.water/vapor/air),
+    //  div(rhoPhi,T), div(phi,p), ...) resolves here -> no more "not found".
+    default                                             Gauss vanLeer;
+
+    // Terms that must NOT use the bounded default:
+    div(rhoPhi,U)                                       Gauss vanLeerV;   // momentum (vector limiter)
+    "div\(phirb,alpha.*\)"                              Gauss linear;     // interface compression flux
+    div(rhoPhi,K)                                       Gauss linear;     // kinetic energy
+    "div\(\(\(rho\*nuEff\)\*dev2\(T\(grad\(U\)\)\)\)\)" Gauss linear;     // viscous stress
+}
+
+laplacianSchemes     { default Gauss linear corrected; }
+interpolationSchemes { default linear; }
+snGradSchemes        { default corrected; }

@@ -1,0 +1,27 @@
+#!/bin/bash
+# Build compressibleMultiphaseInterFoamCavitation.
+# Run from the solver directory.
+set -e
+
+# 1. Build the cavitationModels library first (solver links against it)
+cd cavitationModels
+wmake libso
+cd ..
+
+# 2. Verify the base multiphaseMixtureThermo library is available.
+#    On the standard v2412 distribution this is installed system-wide.
+if [ ! -f "$FOAM_LIBBIN/libmultiphaseMixtureThermo.so" ]; then
+    echo "ERROR: libmultiphaseMixtureThermo.so not found in \$FOAM_LIBBIN"
+    echo "  Expected location: $FOAM_LIBBIN/libmultiphaseMixtureThermo.so"
+    echo "  Build the base solver first:"
+    echo "    cd \$WM_PROJECT_DIR/applications/solvers/multiphase/compressibleMultiphaseInterFoam"
+    echo "    wmake all"
+    exit 1
+fi
+
+# 3. Build the solver
+wmake
+
+echo "Build complete."
+echo "  Solver:  $FOAM_USER_APPBIN/compressibleMultiphaseInterFoamCavitation"
+echo "  Library: $FOAM_USER_LIBBIN/libcompressibleCavitationModels.so"

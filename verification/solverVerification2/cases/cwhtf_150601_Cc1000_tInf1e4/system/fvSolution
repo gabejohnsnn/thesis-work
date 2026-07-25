@@ -1,0 +1,50 @@
+FoamFile { version 2.0; format ascii; class dictionary; object fvSolution; }
+solvers
+{
+    "alpha.*"
+    {
+        nAlphaCorr          2;
+        nAlphaSubCycles     3;
+        cAlpha              1;
+        MULESCorr           yes;
+        nLimiterIter        5;
+        solver              smoothSolver;
+        smoother            symGaussSeidel;
+        tolerance           1e-9;
+        relTol              0;
+    }
+    "rho.*"                       // rho AND rhoFinal (regex) -- the missing piece
+    {
+        solver              smoothSolver;
+        smoother            symGaussSeidel;
+        tolerance           1e-8;
+        relTol              0;
+    }
+    p_rgh
+    {
+        solver              GAMG;
+        smoother            DIC;
+        tolerance           1e-8;
+        relTol              0.01;
+    }
+    p_rghFinal
+    {
+        $p_rgh;                   // inherit, then tighten for the final corrector
+        relTol              0;
+    }
+    "(U|T|k|epsilon).*"
+    {
+        solver              smoothSolver;
+        smoother            symGaussSeidel;
+        tolerance           1e-8;
+        relTol              0;
+    }
+}
+PIMPLE
+{
+    momentumPredictor   no;
+    nCorrectors         3;
+    nNonOrthogonalCorrectors 0;
+    pRefCell            0;
+    pRefValue           1e5;
+}

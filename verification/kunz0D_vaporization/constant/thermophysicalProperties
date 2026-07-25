@@ -1,0 +1,12 @@
+FoamFile { version 2.0; format ascii; class dictionary; object thermophysicalProperties; }
+
+phases (water vapor air);
+
+pMin pMin [1 -1 -2 0 0] 100;
+
+sigmas
+(
+    (water vapor)   0
+    (water air)     0
+    (vapor air)     0
+);

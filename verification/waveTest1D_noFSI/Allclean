@@ -1,0 +1,15 @@
+#!/bin/bash
+# Reset case to pre-run state
+
+# Remove time directories except 0
+foamListTimes -rm 2>/dev/null || true
+
+# Remove mesh and processor directories
+rm -rf constant/polyMesh
+rm -rf processor*
+rm -rf postProcessing
+rm -f log.*
+rm -f PyFoam.*
+rm -f *.foam
+
+echo "Case cleaned."

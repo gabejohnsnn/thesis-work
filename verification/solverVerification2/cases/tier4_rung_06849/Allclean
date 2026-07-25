@@ -1,0 +1,6 @@
+#!/bin/sh
+cd "${0%/*}" || exit 1
+rm -rf constant/polyMesh processor* postProcessing log.*
+find . -maxdepth 1 -type d ! -name . ! -name 0.orig ! -name constant ! -name system \
+     -regex '.*/[0-9].*' -exec rm -rf {} +
+echo "cleaned: $(basename "$PWD")"

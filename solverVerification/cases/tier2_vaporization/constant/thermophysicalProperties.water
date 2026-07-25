@@ -1,0 +1,21 @@
+FoamFile { version 2.0; format ascii; class dictionary; object thermophysicalProperties.water; }
+// >>> REPLACE THIS FILE with constant/thermophysicalProperties.water from your
+// >>> validated Fuchs & Koch case. perfectFluid below is a linear-compressible
+// >>> liquid placeholder tuned to give c ~ 1480 m/s, NOT your calibrated EOS.
+thermoType
+{
+    type            heRhoThermo;
+    mixture         pureMixture;
+    transport       const;
+    thermo          hConst;
+    equationOfState perfectFluid;
+    specie          specie;
+    energy          sensibleInternalEnergy;
+}
+mixture
+{
+    specie          { molWeight 18.0; }
+    equationOfState { R 3000; rho0 1000; }   // perfectFluid: rho = rho0 + p/(R T)
+    thermodynamics  { Cp 4195; Hf 0; }
+    transport       { mu 1e-3; Pr 7.0; }
+}

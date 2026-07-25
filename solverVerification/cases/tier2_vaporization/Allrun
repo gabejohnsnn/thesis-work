@@ -1,0 +1,10 @@
+#!/bin/sh
+cd "${0%/*}" || exit 1
+# NOTE: assumes the solver is on PATH as compressibleMultiphaseInterFoamCavitation.
+# In your Docker image, source OpenFOAM + your user appbin first, e.g. via runCav:
+#   docker exec <id> /home/openfoam/runCav "cd $PWD && ./Allrun"
+blockMesh > log.blockMesh 2>&1
+rm -rf 0 && cp -r 0.orig 0
+setFields > log.setFields 2>&1
+compressibleMultiphaseInterFoamCavitation > log.solver 2>&1
+echo "done: $(basename "$PWD")  (tail log.solver for status)"

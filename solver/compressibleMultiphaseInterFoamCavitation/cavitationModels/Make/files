@@ -1,0 +1,7 @@
+cavitationModel/cavitationModel.C
+cavitationModel/newCavitationModel.C
+
+Kunz/Kunz.C
+noCavitation/noCavitation.C
+
+LIB = $(FOAM_USER_LIBBIN)/libcompressibleCavitationModels

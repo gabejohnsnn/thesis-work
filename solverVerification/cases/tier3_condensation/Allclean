@@ -1,0 +1,4 @@
+#!/bin/sh
+cd "${0%/*}" || exit 1
+rm -rf 0 constant/polyMesh processor* postProcessing log.* [0-9]* 1e-* 2>/dev/null
+echo "cleaned: $(basename "$PWD")"

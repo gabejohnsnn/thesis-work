@@ -1,0 +1,6 @@
+TIER 1 — Zero-transfer consistency.
+Cv=Cc=0 so the closure contributes nothing; the solver must behave as plain
+compressible multiphase VOF. A +0.2 bar step at the inlet launches an acoustic
+wave down the liquid column. PASS = wave arrival times at the three probes are
+consistent with your liquid sound speed (t = x / c). If this drifts, the base
+solver — not the cavitation code — is the problem.

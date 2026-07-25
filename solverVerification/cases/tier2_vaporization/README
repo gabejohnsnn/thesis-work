@@ -1,0 +1,5 @@
+TIER 2 — Vaporization branch only.
+Cv=100, Cc=0. A p=1000 Pa pocket (< pSat=2890) is set in the middle third of a
+liquid column, safe density ratio (~1000:1). PASS = alpha.vapor grows only where
+p < pSat, and mDot_v has the correct sign/scaling. This unit-tests one arm of the
+Kunz closure in isolation, away from the density-ratio ceiling.

@@ -1,0 +1,16 @@
+FoamFile { version 2.0; format ascii; class dictionary; object blockMeshDict; }
+scale 1;
+vertices
+(
+    (0     0    0) (3.285 0    0) (3.285 0.05 0) (0 0.05 0)
+    (0     0 0.05) (3.285 0 0.05) (3.285 0.05 0.05) (0 0.05 0.05)
+);
+blocks ( hex (0 1 2 3 4 5 6 7) (657 1 1) simpleGrading (1 1 1) );
+edges ();
+boundary
+(
+    valve  { type patch; faces ( (0 4 7 3) ); }   // x=0, reservoir after instantaneous open
+    closed { type wall;  faces ( (1 2 6 5) ); }   // x=L, instrumented closed termination
+    empty  { type empty; faces ( (0 1 5 4) (3 7 6 2) (0 3 2 1) (4 5 6 7) ); }
+);
+mergePatchPairs ();
